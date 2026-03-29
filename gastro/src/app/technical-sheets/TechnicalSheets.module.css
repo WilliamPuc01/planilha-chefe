@@ -1,0 +1,106 @@
+/* TechnicalSheets.module.css */
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.buscaWrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+}
+
+.buscaIcon {
+  position: absolute;
+  left: 12px;
+  font-size: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.buscaInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 36px;
+  font-family: var(--font-u);
+  font-size: 13.5px;
+  color: var(--text-dark);
+  background: var(--bg-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  outline: none;
+  transition: all var(--dur) var(--ease);
+}
+.buscaInput::placeholder { color: var(--text-muted); }
+.buscaInput:focus { border-color: var(--pink-300); box-shadow: 0 0 0 3px rgba(249,93,140,.10); }
+
+.buscaLimpar {
+  position: absolute;
+  right: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 4px;
+  transition: color var(--dur) var(--ease);
+}
+.buscaLimpar:hover { color: var(--pink-500); }
+
+.sel {
+  height: 40px;
+  padding: 0 12px;
+  font-family: var(--font-u);
+  font-size: 13px;
+  color: var(--text-mid);
+  background: var(--bg-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease);
+  min-width: 150px;
+}
+.sel:focus { border-color: var(--pink-300); }
+
+.tabelaCard {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.celResp { color: var(--text-soft); font-size: 13px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.celData { color: var(--text-soft); font-size: 13px; white-space: nowrap; }
+
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-soft);
+  background: var(--bg-panel);
+}
+
+/* Novos estilos */
+.erroBar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fde8ec; border: 1px solid #f5c0c7;
+  border-radius: var(--r-sm); padding: 12px 16px;
+  font-size: 13.5px; color: #c0392b; margin-bottom: 16px; gap: 12px;
+}
+.erroBar button {
+  font-size: 13px; font-weight: 600; color: #c0392b;
+  cursor: pointer; white-space: nowrap; font-family: var(--font-u);
+}
+.loadingRows { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; }
+.skRow       { height: 52px; margin: 0 0 2px; }

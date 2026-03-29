@@ -1,0 +1,43 @@
+/* EditarFicha.module.css */
+.stack { display:flex; flex-direction:column; gap:20px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.full  { grid-column:1/-1; }
+.passos { display:flex; flex-direction:column; gap:12px; }
+.passoRow { display:flex; gap:12px; align-items:flex-start; }
+.passoNum {
+  width:30px; height:30px; min-width:30px; border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-600));
+  color:#fff; font-size:13px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:8px;
+}
+.passoArea { flex:1; }
+.acoesFinal { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+@media (max-width:768px) { .grid2,.grid3 { grid-template-columns:1fr; } }
+
+/* Novos estilos */
+.erroBar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fde8ec; border: 1px solid #f5c0c7;
+  border-radius: var(--r-sm); padding: 12px 16px;
+  font-size: 13.5px; color: #c0392b; margin-bottom: 16px; gap: 12px;
+}
+.erroBar button { font-size: 13px; font-weight: 600; color: #c0392b; cursor: pointer; font-family: var(--font-u); }
+
+.loadingWrap { display: flex; flex-direction: column; gap: 16px; }
+.skBlock     { height: 180px; border-radius: var(--r-md); }
+
+.passosVazio {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 32px; color: var(--text-muted); font-size: 14px;
+  background: var(--rose-50); border: 2px dashed var(--pink-200);
+  border-radius: var(--r-md); text-align: center;
+}
+.passosVazio span { font-size: 32px; }
+
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin .7s linear infinite; display: inline-block;
+}

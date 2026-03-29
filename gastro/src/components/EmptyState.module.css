@@ -1,0 +1,6 @@
+/* EmptyState.module.css */
+.wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:56px 24px; text-align:center; }
+.icone { font-size:44px; }
+.titulo { font-family:var(--font-d); font-size:18px; font-weight:600; color:var(--text-soft); }
+.desc   { font-size:14px; color:var(--text-muted); max-width:320px; line-height:1.5; }
+.acao   { margin-top:8px; }

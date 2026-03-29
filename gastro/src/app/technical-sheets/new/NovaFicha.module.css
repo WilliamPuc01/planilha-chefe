@@ -1,0 +1,18 @@
+/* NovaFicha.module.css */
+.headerAcoes { display:flex; gap:10px; flex-wrap:wrap; }
+.stack { display:flex; flex-direction:column; gap:20px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.full  { grid-column:1/-1; }
+.passos { display:flex; flex-direction:column; gap:12px; }
+.passoRow { display:flex; gap:12px; align-items:flex-start; }
+.passoNum {
+  width:30px; height:30px; min-width:30px; border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-600));
+  color:#fff; font-size:13px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; margin-top:8px;
+}
+.passoArea { flex:1; }
+.acoesFinal { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-top:8px; }
+@media (max-width:768px) { .grid2,.grid3 { grid-template-columns:1fr; } }

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Env files (todos os níveis)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Build / output
+dist/
+build/
+.next/
+out/
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Misc
+coverage/

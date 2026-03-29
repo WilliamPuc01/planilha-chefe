@@ -1,0 +1,49 @@
+/* DetalhesFicha.module.css */
+.layout { display:grid; grid-template-columns:1fr 300px; gap:20px; align-items:start; }
+.main   { display:flex; flex-direction:column; gap:20px; }
+.side   { display:flex; flex-direction:column; gap:14px; }
+
+.fichaHead {
+  background:linear-gradient(120deg,var(--rose-50),var(--blush));
+  border:1px solid var(--blush-mid); border-radius:var(--r-lg); padding:24px;
+}
+.fichaHeadLeft { display:flex; gap:18px; align-items:flex-start; }
+.fichaEmoji {
+  width:72px; height:72px; min-width:72px; border-radius:var(--r-md);
+  background:var(--bg-white); border:1px solid var(--border); box-shadow:var(--shadow-sm);
+  display:flex; align-items:center; justify-content:center; font-size:32px;
+}
+.fichaTopRow { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+.fichaNome { font-family:var(--font-d); font-size:26px; font-weight:600; color:var(--text-dark); letter-spacing:-.01em; margin-bottom:8px; }
+.fichaMeta { display:flex; gap:10px; align-items:center; font-size:13px; color:var(--text-soft); flex-wrap:wrap; }
+
+.passos { padding:4px 0; }
+.passo  { display:flex; gap:14px; align-items:flex-start; padding:15px 20px; border-bottom:1px solid var(--rose-50); transition:background var(--dur) var(--ease); }
+.passo:last-child { border-bottom:none; }
+.passo:hover { background:var(--rose-50); }
+.passoNum {
+  width:26px; height:26px; min-width:26px; border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-600));
+  color:#fff; font-size:12px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
+}
+.passoTxt { font-size:14px; color:var(--text-mid); line-height:1.6; }
+
+.obsCard { display:flex; gap:14px; background:#fff8e1; border:1px solid #ffe082; border-radius:var(--r-md); padding:18px 20px; }
+.obsIcon { font-size:22px; flex-shrink:0; }
+.obsTitle { font-size:13.5px; font-weight:700; color:#7a5500; display:block; margin-bottom:4px; }
+.obsTxt   { font-size:13.5px; color:#7a5500; line-height:1.5; }
+
+.rendRow { display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid var(--border); }
+.rendRow:last-child { border-bottom:none; }
+.rendLabel { font-size:13px; color:var(--text-soft); }
+.rendVal   { font-family:var(--font-d); font-size:18px; font-weight:700; color:var(--text-dark); }
+.rendValSm { font-size:13px; font-weight:600; color:var(--text-dark); }
+
+.acoesCard .acoesList { display:flex; flex-direction:column; gap:8px; padding:16px; }
+
+@media (max-width:1000px) { .layout { grid-template-columns:1fr; } }
+@media (max-width:600px)  { .fichaHeadLeft { flex-direction:column; } }
+
+.loadingWrap { display: flex; flex-direction: column; gap: 16px; }
+.skBlock { height: 160px; border-radius: var(--r-md); }

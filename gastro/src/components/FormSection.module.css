@@ -1,0 +1,7 @@
+/* FormSection.module.css */
+.section { background:var(--bg-white); border:1px solid var(--border); border-radius:var(--r-md); box-shadow:var(--shadow-xs); overflow:hidden; }
+.head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:20px 24px 16px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.titulo { font-family:var(--font-d); font-size:18px; font-weight:600; color:var(--text-dark); letter-spacing:-.01em; }
+.desc   { font-size:13px; color:var(--text-soft); margin-top:3px; }
+.acoes  { display:flex; gap:8px; align-items:center; flex-shrink:0; }
+.body   { padding:24px; }

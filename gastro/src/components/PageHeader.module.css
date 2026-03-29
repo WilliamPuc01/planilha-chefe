@@ -1,0 +1,8 @@
+/* PageHeader.module.css */
+.wrap { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+.left { display:flex; flex-direction:column; gap:4px; }
+.voltar { font-size:13px; font-weight:600; color:var(--pink-500); text-decoration:none; display:inline-flex; align-items:center; gap:4px; margin-bottom:2px; transition:color var(--dur) var(--ease); }
+.voltar:hover { color:var(--pink-700); }
+.titulo { font-family:var(--font-d); font-size:28px; font-weight:600; color:var(--text-dark); letter-spacing:-.01em; line-height:1.1; }
+.sub    { font-size:14px; color:var(--text-soft); margin-top:4px; }
+.acoes  { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }

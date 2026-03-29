@@ -1,0 +1,51 @@
+/* Settings.module.css */
+.layout { display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:start; }
+
+.nav { background:var(--bg-white); border:1px solid var(--border); border-radius:var(--r-md); padding:6px; display:flex; flex-direction:column; gap:2px; box-shadow:var(--shadow-xs); }
+
+.navItem { padding:9px 14px; border-radius:calc(var(--r-md) - 4px); font-size:13.5px; font-weight:500; color:var(--text-soft); text-align:left; cursor:pointer; font-family:var(--font-u); border:none; background:none; transition:all var(--dur) var(--ease); width:100%; }
+.navItem:hover { background:var(--rose-50); color:var(--text-mid); }
+.navAtivo { background:linear-gradient(90deg,rgba(232,54,107,.15),rgba(232,54,107,.06)); color:var(--pink-600); font-weight:600; border-left:2.5px solid var(--pink-500); }
+
+.painel { min-width:0; }
+.stack  { display:flex; flex-direction:column; gap:16px; }
+.grid2  { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* Avatar */
+.avatarRow { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+.avatarBig { width:72px; height:72px; min-width:72px; border-radius:50%; background:linear-gradient(135deg,var(--pink-400),var(--wine)); color:#fff; font-size:24px; font-weight:700; display:flex; align-items:center; justify-content:center; border:3px solid var(--pink-200); box-shadow:var(--shadow-md); flex-shrink:0; }
+.avatarNome  { font-size:16px; font-weight:600; color:var(--text-dark); }
+.avatarEmail { font-size:13px; color:var(--text-soft); margin:3px 0 10px; }
+.avatarBtns  { display:flex; gap:8px; }
+
+/* Save */
+.saveRow { display:flex; justify-content:flex-end; align-items:center; gap:14px; padding-top:16px; border-top:1px solid var(--border); margin-top:8px; }
+.savedMsg { font-size:13.5px; color:#2a8a57; font-weight:600; }
+
+/* Preferências */
+.prefList { display:flex; flex-direction:column; gap:0; }
+.prefItem { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid var(--border); }
+.prefItem:last-child { border-bottom:none; }
+.prefLabel { font-size:14px; font-weight:600; color:var(--text-dark); }
+.prefDesc  { font-size:13px; color:var(--text-soft); margin-top:2px; }
+.toggle {
+  width:44px; height:24px; border-radius:12px;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-600));
+  box-shadow:0 2px 6px rgba(232,54,107,.3);
+  cursor:pointer; flex-shrink:0; position:relative;
+}
+.toggle::after { content:''; position:absolute; width:18px; height:18px; border-radius:50%; background:#fff; top:3px; right:3px; box-shadow:var(--shadow-xs); transition:right var(--dur) var(--ease); }
+
+/* Plano */
+.planoBanner { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; background:linear-gradient(120deg,var(--pink-50),var(--rose-50)); border:1px solid var(--blush-mid); border-radius:var(--r-md); padding:20px; margin-bottom:16px; flex-wrap:wrap; }
+.planoBadge { display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--pink-600); background:var(--pink-100); padding:3px 10px; border-radius:var(--r-full); margin-bottom:6px; }
+.planoNome  { font-family:var(--font-d); font-size:20px; font-weight:600; color:var(--text-dark); margin-bottom:4px; }
+.planoDesc  { font-size:13.5px; color:var(--text-soft); line-height:1.5; max-width:340px; }
+.planoPreco { display:flex; align-items:baseline; gap:2px; }
+.planoVal   { font-family:var(--font-d); font-size:36px; font-weight:700; color:var(--pink-600); }
+.planoFreq  { font-size:14px; color:var(--text-soft); }
+.planoFeats { display:flex; flex-direction:column; gap:10px; }
+.planoFeat  { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text-mid); }
+.planoCheck { width:20px; height:20px; border-radius:50%; background:linear-gradient(135deg,var(--pink-400),var(--pink-600)); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+@media (max-width:768px) { .layout { grid-template-columns:1fr; } .nav { flex-direction:row; flex-wrap:wrap; } .grid2 { grid-template-columns:1fr; } }
