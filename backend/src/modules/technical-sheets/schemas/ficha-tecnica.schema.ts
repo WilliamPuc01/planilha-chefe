@@ -1,7 +1,7 @@
 // src/modules/technical-sheets/schemas/ficha-tecnica.schema.ts
 
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import { Document, Types } from 'mongoose';
 
 export type FichaTecnicaDocument = FichaTecnica & Document;
 
@@ -17,6 +17,10 @@ export class Insumo {
 
 @Schema({ timestamps: true })
 export class FichaTecnica {
+  // Dono da ficha — referência ao usuário que a criou
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true, index: true })
+  userId: Types.ObjectId;
+
   @Prop({ required: true, trim: true })
   nomePreparacao: string;
 

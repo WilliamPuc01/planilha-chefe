@@ -3,10 +3,13 @@
 import {
   Controller, Get, Post, Patch, Delete,
   Body, Param, HttpCode, HttpStatus, Logger,
+  UseGuards, Request,
 } from '@nestjs/common';
 import { TechnicalSheetsService } from './technical-sheets.service';
 import { CreateFichaTecnicaDto } from './dto/create-ficha-tecnica.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('technical-sheets')
 export class TechnicalSheetsController {
   private readonly logger = new Logger(TechnicalSheetsController.name);
@@ -16,23 +19,26 @@ export class TechnicalSheetsController {
   // POST /technical-sheets
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  async create(@Body() dto: CreateFichaTecnicaDto) {
-    this.logger.log(`[POST /technical-sheets] "${dto.nomePreparacao}"`);
-    const ficha = await this.service.create(dto);
+  async create(@Body() dto: CreateFichaTecnicaDto, @Request() req: any) {
+    const userId = String(req.user._id);
+    this.logger.log(`[POST /technical-sheets] userId=${userId} "${dto.nomePreparacao}"`);
+    const ficha = await this.service.create(dto, userId);
     return { data: ficha };
   }
 
   // GET /technical-sheets
   @Get()
-  async findAll() {
-    const fichas = await this.service.findAll();
+  async findAll(@Request() req: any) {
+    const userId = String(req.user._id);
+    const fichas = await this.service.findAll(userId);
     return { data: fichas };
   }
 
   // GET /technical-sheets/:id
   @Get(':id')
-  async findOne(@Param('id') id: string) {
-    const ficha = await this.service.findOne(id);
+  async findOne(@Param('id') id: string, @Request() req: any) {
+    const userId = String(req.user._id);
+    const ficha = await this.service.findOne(id, userId);
     return { data: ficha };
   }
 
@@ -41,15 +47,18 @@ export class TechnicalSheetsController {
   async update(
     @Param('id') id: string,
     @Body() dto: Partial<CreateFichaTecnicaDto>,
+    @Request() req: any,
   ) {
-    const ficha = await this.service.update(id, dto);
+    const userId = String(req.user._id);
+    const ficha = await this.service.update(id, dto, userId);
     return { data: ficha };
   }
 
   // DELETE /technical-sheets/:id
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async remove(@Param('id') id: string) {
-    await this.service.remove(id);
+  async remove(@Param('id') id: string, @Request() req: any) {
+    const userId = String(req.user._id);
+    await this.service.remove(id, userId);
   }
 }

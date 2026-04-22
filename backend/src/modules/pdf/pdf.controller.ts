@@ -1,10 +1,12 @@
 // src/modules/pdf/pdf.controller.ts
 
-import { Controller, Get, Param, Res, Logger } from '@nestjs/common';
+import { Controller, Get, Param, Res, Logger, UseGuards, Request } from '@nestjs/common';
 import { Response } from 'express';
 import { PdfService } from './pdf.service';
 import { TechnicalSheetsService } from '../technical-sheets/technical-sheets.service';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('technical-sheets')
 export class PdfController {
   private readonly logger = new Logger(PdfController.name);
@@ -19,10 +21,12 @@ export class PdfController {
   async downloadPdf(
     @Param('id') id: string,
     @Res() res: Response,
+    @Request() req: any,
   ) {
-    this.logger.log(`[GET /technical-sheets/${id}/pdf] Gerando PDF`);
+    const userId = String(req.user._id);
+    this.logger.log(`[GET /technical-sheets/${id}/pdf] userId=${userId}`);
 
-    const ficha  = await this.fichasService.findOne(id);
+    const ficha  = await this.fichasService.findOne(id, userId);
     const buffer = await this.pdfService.gerarPdf(ficha);
 
     const nomeArquivo = `ficha-${ficha.nomePreparacao
