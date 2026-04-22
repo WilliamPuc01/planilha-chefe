@@ -33,4 +33,13 @@ export class UsersService {
     if (!user) throw new NotFoundException('Usuário não encontrado.');
     return user;
   }
+
+  async atualizar(id: string, dados: { nome?: string; cargo?: string }): Promise<UserDocument> {
+    const user = await this.userModel
+      .findByIdAndUpdate(id, { $set: dados }, { new: true })
+      .select('-senhaHash')
+      .exec();
+    if (!user) throw new NotFoundException('Usuário não encontrado.');
+    return user;
+  }
 }

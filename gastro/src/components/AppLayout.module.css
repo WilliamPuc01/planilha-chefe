@@ -10,7 +10,12 @@
 .content { flex: 1; padding: 28px; overflow-y: auto; animation: fadeIn .25s var(--ease); }
 
 @media (max-width: 1024px) { .root,.col { grid-template-columns: var(--sidebar-col) 1fr; } }
-@media (max-width: 768px)  { .root,.col { grid-template-columns: 1fr; } .content { padding: 16px; } }
+
+@media (max-width: 768px) {
+  /* No mobile o grid vai para 1 coluna — o sidebar é overlay */
+  .root,.col { grid-template-columns: 1fr; }
+  .content   { padding: 16px; }
+}
 
 /* Auth loading state */
 .loading {

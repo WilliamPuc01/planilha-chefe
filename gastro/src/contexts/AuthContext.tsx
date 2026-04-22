@@ -18,20 +18,21 @@ interface Usuario {
 }
 
 interface AuthContextValue {
-  usuario:    Usuario | null;
-  token:      string | null;
-  carregando: boolean;
-  logado:     boolean;
-  login:      (email: string, senha: string) => Promise<void>;
-  cadastrar:  (nome: string, email: string, senha: string, cargo?: string) => Promise<void>;
-  logout:     () => void;
+  usuario:          Usuario | null;
+  token:            string | null;
+  carregando:       boolean;
+  logado:           boolean;
+  login:            (email: string, senha: string) => Promise<void>;
+  cadastrar:        (nome: string, email: string, senha: string, cargo?: string) => Promise<void>;
+  logout:           () => void;
+  atualizarUsuario: (dados: Partial<Pick<Usuario, "nome" | "cargo">>) => Promise<void>;
 }
 
 // ─── Context ──────────────────────────────────────────────────
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+const API       = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 const TOKEN_KEY = "@fichachef:token";
 const USER_KEY  = "@fichachef:usuario";
 
@@ -109,6 +110,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     router.push("/login");
   }, [router]);
 
+  // ─── Atualizar perfil ────────────────────────────────────────
+
+  const atualizarUsuario = useCallback(async (
+    dados: Partial<Pick<Usuario, "nome" | "cargo">>,
+  ) => {
+    const t = localStorage.getItem(TOKEN_KEY);
+    const res = await fetch(`${API}/auth/me`, {
+      method:  "PATCH",
+      headers: {
+        "Content-Type":  "application/json",
+        Authorization:   `Bearer ${t}`,
+      },
+      body: JSON.stringify(dados),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message ?? "Erro ao atualizar perfil.");
+    }
+
+    const data = await res.json();
+    const u: Usuario = data.usuario;
+    localStorage.setItem(USER_KEY, JSON.stringify(u));
+    setUsuario(u);
+  }, []);
+
   // ─── Helper ─────────────────────────────────────────────────
 
   const salvarSessao = (t: string, u: Usuario) => {
@@ -122,7 +149,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider value={{
       usuario, token, carregando,
       logado: !!usuario,
-      login, cadastrar, logout,
+      login, cadastrar, logout, atualizarUsuario,
     }}>
       {children}
     </AuthContext.Provider>

@@ -3,13 +3,30 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { FichaTecnica } from "@/types";
 import SuppliesTable from "./SuppliesTable";
 import { fichasApi, type SalvarFichaPayload, type InsumoApi } from "@/services/api.service";
 import styles from "./GeneratedPreviewCard.module.css";
 
+// Aceita tanto o formato da API (nomePreparacao) quanto o formato legado (nome)
+interface FichaInput {
+  nomePreparacao?:          string;
+  nome?:                    string;
+  categoria?:               string;
+  profissionaisResponsaveis?: string[];
+  responsaveis?:            string;
+  insumos?:                 any[];
+  modoPreparo?:             string[];
+  rendimentoTotal?:         string;
+  rendimentoPorPorcao?:     string;
+  rendimentoPorcao?:        string;
+  numeroPorcoes?:           string | number;
+  observacoes?:             string;
+  status?:                  string;
+  tipo?:                    string;
+}
+
 interface Props {
-  ficha: Partial<FichaTecnica>;
+  ficha: FichaInput;
   onEditar?: () => void;
   onSalvar?: () => void;
 }

@@ -13,7 +13,11 @@
 }
 .passoArea { flex:1; }
 .acoesFinal { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-@media (max-width:768px) { .grid2,.grid3 { grid-template-columns:1fr; } }
+@media (max-width:768px) {
+  .grid2,.grid3 { grid-template-columns:1fr; }
+  .acoesFinal { flex-direction:column; align-items:stretch; }
+  .acoesFinal > .btn { width:100%; justify-content:center; }
+}
 
 /* Novos estilos */
 .erroBar {

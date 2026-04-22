@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Sidebar from "./Sidebar";
 import Header  from "./Header";
 import { useAuth } from "@/contexts/AuthContext";
@@ -11,8 +11,28 @@ import type { ReactNode } from "react";
 
 export default function AppLayout({ titulo, children }: { titulo: string; children: ReactNode }) {
   const { usuario, carregando, logado, logout } = useAuth();
-  const router = useRouter();
-  const [col, setCol] = useState(false);
+  const router   = useRouter();
+  const pathname = usePathname();
+
+  // No mobile o sidebar começa fechado (recolhido = true significa hidden no mobile)
+  const [col, setCol] = useState(true);
+
+  // Fecha sidebar ao navegar (útil no mobile)
+  useEffect(() => {
+    setCol(true);
+  }, [pathname]);
+
+  // Abre sidebar no desktop automaticamente
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 769px)");
+    const handle = (e: MediaQueryListEvent | MediaQueryList) => {
+      if (e.matches) setCol(false);
+      else setCol(true);
+    };
+    handle(mql);
+    mql.addEventListener("change", handle);
+    return () => mql.removeEventListener("change", handle);
+  }, []);
 
   // Redireciona para login se não estiver autenticado
   useEffect(() => {
@@ -21,7 +41,6 @@ export default function AppLayout({ titulo, children }: { titulo: string; childr
     }
   }, [carregando, logado, router]);
 
-  // Mostra loading enquanto verifica auth
   if (carregando) {
     return (
       <div className={styles.loading}>
@@ -31,16 +50,14 @@ export default function AppLayout({ titulo, children }: { titulo: string; childr
     );
   }
 
-  // Não renderiza nada enquanto redireciona
   if (!logado || !usuario) return null;
 
-  // Adapta o usuário do contexto para o formato esperado pelo Sidebar/Header
   const usuarioFormatado = {
-    nome:      usuario.nome,
-    email:     usuario.email,
-    iniciais:  usuario.nome.split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase(),
-    cargo:     usuario.cargo,
-    plano:     usuario.plano,
+    nome:     usuario.nome,
+    email:    usuario.email,
+    iniciais: usuario.nome.split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase(),
+    cargo:    usuario.cargo,
+    plano:    usuario.plano,
   };
 
   return (

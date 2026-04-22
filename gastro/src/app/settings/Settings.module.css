@@ -48,4 +48,12 @@
 .planoFeat  { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text-mid); }
 .planoCheck { width:20px; height:20px; border-radius:50%; background:linear-gradient(135deg,var(--pink-400),var(--pink-600)); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 
+.erroBar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fde8ec; border: 1px solid #f5c0c7;
+  border-radius: var(--r-sm); padding: 10px 14px;
+  font-size: 13.5px; color: #c0392b; margin-bottom: 14px; gap: 12px;
+}
+.erroBar button { font-size: 13px; font-weight: 600; color: #c0392b; cursor: pointer; }
+
 @media (max-width:768px) { .layout { grid-template-columns:1fr; } .nav { flex-direction:row; flex-wrap:wrap; } .grid2 { grid-template-columns:1fr; } }

@@ -7,23 +7,28 @@ import AppLayout from "@/components/AppLayout";
 import PageHeader from "@/components/PageHeader";
 import FormSection from "@/components/FormSection";
 import SuppliesTable from "@/components/SuppliesTable";
-import type { Insumo } from "@/types";
+import { fichasApi } from "@/services/api.service";
+import type { InsumoItem } from "@/components/SuppliesTable";
 import styles from "./NovaFicha.module.css";
 
 const CATEGORIAS = ["Prato Principal","Sobremesa","Entrada","Acompanhamento","Bebida","Lanche","Café da Manhã"];
 
-function novoInsumo(): Insumo {
-  return { id: `i-${Date.now()}`, nome:"", quantidade:"", unidade:"g", custoUnitario:"", custoTotal:"" };
+function novoInsumo(): InsumoItem {
+  return { nome: "", quantidade: "", unidade: "g", custoUnitario: "", custoTotal: "" };
 }
 
 export default function NovaFichaPage() {
   const router = useRouter();
-  const [erros, setErros] = useState<Record<string,string>>({});
+  const [erros,    setErros]    = useState<Record<string,string>>({});
+  const [salvando, setSalvando] = useState(false);
+  const [erroGeral, setErroGeral] = useState<string | null>(null);
+
   const [form, setForm] = useState({
-    nome: "", categoria: "", responsaveis: "", rendTotal: "", rendPorcao: "", numPorcoes: "", obs: "",
+    nome: "", categoria: "", responsaveis: "",
+    rendTotal: "", rendPorcao: "", numPorcoes: "", obs: "",
   });
-  const [insumos, setInsumos] = useState<Insumo[]>([novoInsumo()]);
-  const [passos, setPassos] = useState(["", ""]);
+  const [insumos, setInsumos] = useState<InsumoItem[]>([novoInsumo()]);
+  const [passos,  setPassos]  = useState(["", ""]);
 
   const set = (k: string, v: string) => {
     setForm(p => ({ ...p, [k]: v }));
@@ -37,15 +42,35 @@ export default function NovaFichaPage() {
   const validar = () => {
     const e: Record<string,string> = {};
     if (!form.nome.trim()) e.nome = "Nome da preparação é obrigatório.";
-    if (!form.responsaveis.trim()) e.responsaveis = "Responsáveis são obrigatórios.";
     setErros(e);
     return Object.keys(e).length === 0;
   };
 
-  const salvar = (publicar: boolean) => {
+  const salvar = async (publicar: boolean) => {
     if (!validar()) return;
-    alert(publicar ? "Ficha salva e finalizada!" : "Rascunho salvo com sucesso!");
-    router.push("/technical-sheets");
+    setSalvando(true);
+    setErroGeral(null);
+    try {
+      const res = await fichasApi.salvar({
+        nomePreparacao:            form.nome.trim(),
+        categoria:                 form.categoria.trim() || undefined,
+        profissionaisResponsaveis: form.responsaveis
+          ? form.responsaveis.split(",").map(r => r.trim()).filter(Boolean)
+          : [],
+        insumos:                   insumos.filter(i => i.nome.trim()),
+        modoPreparo:               passos.filter(p => p.trim()),
+        rendimentoTotal:           form.rendTotal.trim()  || undefined,
+        rendimentoPorPorcao:       form.rendPorcao.trim() || undefined,
+        observacoes:               form.obs.trim()        || undefined,
+        status:                    publicar ? "finalizada" : "rascunho",
+        tipo:                      "manual",
+      });
+      router.push(`/technical-sheets/${res.data._id}`);
+    } catch (err) {
+      setErroGeral(err instanceof Error ? err.message : "Erro ao salvar ficha.");
+    } finally {
+      setSalvando(false);
+    }
   };
 
   return (
@@ -56,12 +81,23 @@ export default function NovaFichaPage() {
         voltar="/technical-sheets"
         acoes={
           <div className={styles.headerAcoes}>
-            <button className="btn btn-ghost" onClick={() => router.back()}>Cancelar</button>
-            <button className="btn btn-secondary" onClick={() => salvar(false)}>Salvar Rascunho</button>
-            <button className="btn btn-primary"   onClick={() => salvar(true)}>✓ Finalizar Ficha</button>
+            <button className="btn btn-ghost" onClick={() => router.back()} disabled={salvando}>Cancelar</button>
+            <button className="btn btn-secondary" onClick={() => salvar(false)} disabled={salvando}>
+              {salvando ? "Salvando…" : "Salvar Rascunho"}
+            </button>
+            <button className="btn btn-primary" onClick={() => salvar(true)} disabled={salvando}>
+              {salvando ? <><span className={styles.spinner} /> Salvando…</> : "✓ Finalizar Ficha"}
+            </button>
           </div>
         }
       />
+
+      {erroGeral && (
+        <div className={styles.erroBar}>
+          <span>⚠️ {erroGeral}</span>
+          <button onClick={() => setErroGeral(null)}>✕</button>
+        </div>
+      )}
 
       <div className={styles.stack}>
         {/* Informações gerais */}
@@ -82,11 +118,10 @@ export default function NovaFichaPage() {
               </select>
             </div>
             <div className="campo">
-              <label className="rotulo rotulo-req">Profissionais Responsáveis</label>
-              <input className={`input ${erros.responsaveis ? "err" : ""}`}
+              <label className="rotulo">Profissionais Responsáveis</label>
+              <input className="input"
                 placeholder="Ex: Danielle Carvalho, Mariana Lopes"
                 value={form.responsaveis} onChange={e => set("responsaveis", e.target.value)} />
-              {erros.responsaveis && <span className="erro-campo">{erros.responsaveis}</span>}
             </div>
             <div className={`campo ${styles.full}`}>
               <label className="rotulo">Observações</label>
@@ -151,10 +186,12 @@ export default function NovaFichaPage() {
 
         {/* Ações finais */}
         <div className={styles.acoesFinal}>
-          <button className="btn btn-ghost btn-lg" onClick={() => router.back()}>Cancelar</button>
-          <div style={{ display:"flex", gap:10 }}>
-            <button className="btn btn-secondary btn-lg" onClick={() => salvar(false)}>Salvar Rascunho</button>
-            <button className="btn btn-primary btn-lg"   onClick={() => salvar(true)}>✓ Finalizar e Salvar</button>
+          <button className="btn btn-ghost btn-lg" onClick={() => router.back()} disabled={salvando}>Cancelar</button>
+          <div className={styles.acoesFinalDir}>
+            <button className="btn btn-secondary btn-lg" onClick={() => salvar(false)} disabled={salvando}>Salvar Rascunho</button>
+            <button className="btn btn-primary btn-lg"   onClick={() => salvar(true)}  disabled={salvando}>
+              {salvando ? <><span className={styles.spinner} /> Salvando…</> : "✓ Finalizar e Salvar"}
+            </button>
           </div>
         </div>
       </div>

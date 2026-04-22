@@ -82,11 +82,15 @@
   .aside {
     position: fixed; left: 0; top: 0; z-index: 150;
     transform: translateX(0);
-    transition: transform var(--dur) var(--ease), width var(--dur) var(--ease);
+    transition: transform var(--dur) var(--ease);
+    width: var(--sidebar-w) !important;
+    min-width: var(--sidebar-w) !important;
   }
-  .col { transform: translateX(-100%); width: var(--sidebar-w); min-width: var(--sidebar-w); }
+  /* Quando recolhido no mobile: desliza para fora */
+  .col { transform: translateX(-100%); }
   .overlay {
     display: block; position: fixed; inset: 0;
-    background: rgba(30,18,33,.5); z-index: 140; backdrop-filter: blur(2px);
+    background: rgba(30,18,33,.55); z-index: 140;
+    backdrop-filter: blur(2px);
   }
 }

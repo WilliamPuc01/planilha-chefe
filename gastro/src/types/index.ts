@@ -36,11 +36,3 @@ export interface Usuario {
   cargo: string;
   plano: string;
 }
-
-export interface Usuario {
-  nome: string;
-  email: string;
-  iniciais: string;
-  cargo: string;
-  plano: string;
-}

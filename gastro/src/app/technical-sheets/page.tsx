@@ -44,7 +44,6 @@ export default function TechnicalSheetsPage() {
   const [excluindo,   setExcluindo]   = useState<string | null>(null);
   const [excluindoOk, setExcluindoOk] = useState(false);
 
-  // ── Carrega fichas do backend ────────────────────────────────
   useEffect(() => {
     carregarFichas();
   }, []);
@@ -62,7 +61,6 @@ export default function TechnicalSheetsPage() {
     }
   };
 
-  // ── Filtro local ─────────────────────────────────────────────
   const filtradas = useMemo(() => fichas.filter(f => {
     const q    = busca.toLowerCase();
     const resp = (f.profissionaisResponsaveis ?? []).join(", ").toLowerCase();
@@ -74,7 +72,6 @@ export default function TechnicalSheetsPage() {
     return ok1 && ok2 && ok3;
   }), [fichas, busca, status, tipo]);
 
-  // ── Excluir ──────────────────────────────────────────────────
   const confirmarExclusao = async () => {
     if (!excluindo) return;
     setExcluindoOk(true);
@@ -106,7 +103,6 @@ export default function TechnicalSheetsPage() {
         }
       />
 
-      {/* Erro */}
       {erro && (
         <div className={styles.erroBar}>
           <span>⚠️ {erro}</span>
@@ -114,7 +110,6 @@ export default function TechnicalSheetsPage() {
         </div>
       )}
 
-      {/* Ferramentas */}
       <div className={styles.toolbar}>
         <div className={styles.buscaWrap}>
           <span className={styles.buscaIcon}>⌕</span>
@@ -134,7 +129,6 @@ export default function TechnicalSheetsPage() {
         </select>
       </div>
 
-      {/* Tabela */}
       <div className={styles.tabelaCard}>
         {carregando ? (
           <div className={styles.loadingRows}>
@@ -150,7 +144,7 @@ export default function TechnicalSheetsPage() {
               ? "Comece gerando sua primeira ficha técnica com a IA."
               : `Nenhum resultado para "${busca}".`}
             acao={
-              <div style={{ display: "flex", gap: 10 }}>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
                 <Link href="/technical-sheets/auto" className="btn btn-ai">✨ Gerar Automática</Link>
                 <Link href="/technical-sheets/new"  className="btn btn-secondary">+ Nova Manual</Link>
               </div>
@@ -158,6 +152,7 @@ export default function TechnicalSheetsPage() {
           />
         ) : (
           <>
+            {/* Tabela — visível em telas maiores */}
             <div className="tw">
               <table className="tabela">
                 <thead>
@@ -210,6 +205,43 @@ export default function TechnicalSheetsPage() {
                 </tbody>
               </table>
             </div>
+
+            {/* Cards — visível no mobile */}
+            <div className={styles.cardList}>
+              {filtradas.map(f => (
+                <div key={f._id} className={styles.fichaCard}>
+                  <div className={styles.fichaCardTop}>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div className={styles.fichaCardNome}>{f.nomePreparacao}</div>
+                      <div className={styles.fichaCardMeta}>
+                        {f.categoria && <span className="cel-cat">{f.categoria}</span>}
+                        <span className={`badge badge-${f.status}`}>
+                          {STATUS_LABEL[f.status] ?? f.status}
+                        </span>
+                        <span className={`badge badge-${f.tipo}`}>
+                          {TIPO_LABEL[f.tipo] ?? f.tipo}
+                        </span>
+                      </div>
+                      <div className={styles.fichaCardData}>
+                        {new Date(f.createdAt).toLocaleDateString("pt-BR", {
+                          day: "2-digit", month: "short", year: "numeric",
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                  <div className={styles.fichaCardAcoes}>
+                    <Link href={`/technical-sheets/${f._id}`}         className="btn btn-sm btn-secondary">Ver</Link>
+                    <Link href={`/technical-sheets/${f._id}/edit`}    className="btn btn-sm btn-ghost">Editar</Link>
+                    <Link href={`/technical-sheets/${f._id}/preview`} className="btn btn-sm btn-ghost">PDF</Link>
+                    <button
+                      className="btn btn-sm btn-danger"
+                      onClick={() => setExcluindo(f._id)}
+                    >✕ Excluir</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             <div className={styles.rodape}>
               <span>
                 {filtradas.length} ficha{filtradas.length !== 1 ? "s" : ""}
